@@ -29,9 +29,13 @@ Since customers is iterable like a list, one can extract all the customers whose
 
 Using the Table API, you can query using a `select`:
 
-    jonnies = customer.select(lambda customer: customer.name.startswith("Jonny"))
+    jonnies = customers.where(lambda customer: customer.name.startswith("Jonny"))
 
-Since there is a unique index defined on the `id` attribute, we can access a particular customer by their id:
+To find all records whose attribute exactly matches a given value, `where()` will accept keyword arguments:
+
+    j = customers.where(id="0030")
+
+Since there is a unique index defined on the `id` attribute, we can also access a particular customer by their id:
 
     j = customers.by.id["0030"]
 
@@ -41,7 +45,7 @@ In contrast, here would be the pure Python list retrieval, using `next()`:
 
 ## How is that different from SQLite?
 
-littletable Tables are purely in-memory data structures, very similar to SQLite's `:memory` database. They are not queryable using SQL, although the Table API is reminiscent in many ways of SQL (`insert()`, `remove()`, `select()`, `where()`, etc.). They *can* be easily persisted by exporting their contents to JSON or CSV format files.
+littletable Tables are purely in-memory data structures, very similar to SQLite's `:memory` database. They are not queryable using SQL, although the Table API is reminiscent in many ways of SQL (`insert()`, `remove()`, `where()`, etc.). They *can* be easily persisted by exporting their contents to JSON or CSV format files.
 
 ## How is that different from pandas?
 
