@@ -27,7 +27,7 @@ Since customers is iterable like a list, one can extract all the customers whose
 
     jonnies = [customer for customer in customers if customer.name.startswith("Jonny")]
 
-Using the Table API, you can query using a `select`:
+Using the Table API, you can query using `where()`:
 
     jonnies = customers.where(lambda customer: customer.name.startswith("Jonny"))
 
